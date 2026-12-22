@@ -30,7 +30,7 @@ desktop app's Code tab. Fallback without the plugin system: `bash install.sh --s
 
 ## Is it automatic?
 
-Yes. Once installed, every NEW session (terminal `claude` or the desktop app, any folder) loads the 18 skill
+Yes. Once installed, every NEW session (terminal `claude` or the desktop app, any folder) loads the 19 skill
 descriptions (~2,000 tokens) and the 4 agents. Claude calls a skill by itself when the request matches its
 description ("read this paper", "this run will take hours", "review this diff", "add this bib entry").
 You can also call one explicitly: `/benz:<skill>`, e.g. `/benz:core-ledger`, `/benz:paper-read`. Agents are

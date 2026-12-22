@@ -22,6 +22,8 @@ with the derivation or the paper **before** testing or optimizing it.
 | precision / tolerance claim | **one-ULP control**: the same reference in float32 vs float64 | the new error stated as a multiple of the control (e.g. 0.45x) |
 | array-wide fidelity | rel. Frobenius `eps_F` + per-trace cosine divergence **at the 5th percentile, never the mean** + SSIM of dispersion images (das_ani `src/error.py`) | numbers recorded |
 | anything feeding a scientific product | **judge the downstream product** (picked curve, image, inverted model) against its own measurement spread | inside the spread |
+| index arithmetic, splits, schedulers, `unsafe`, integer widths | **a check over every size, input or thread order**: `benz:code-prove` | stated scope, and seen to fail |
+| tangent (`Jv`) of a kernel | the kernel run on **dual numbers** (`torch.func.jvp`, or a generic Rust kernel); dot test against the adjoint; Taylor slope 2 | round-off; an exactly zero tangent means the path was cut by a cast or `detach` |
 | copied code | **standalone AST gate** (`tests/test_standalone.py`): no cross-repo imports, no `sys.path` hacks | passes |
 
 ## Steps
@@ -33,7 +35,8 @@ with the derivation or the paper **before** testing or optimizing it.
    difference; never guess `1e-6`. An absolute tolerance in physical FWI units is meaningless (scale
    footgun, recorded six times in this ecosystem) — use relative or scale-aware tolerances.
 3. **Write the gate first** (red on the parent when it tests a fix), then the change.
-4. **Mutate the gate once**: break the code deliberately and watch the gate go red, then restore it.
+4. **Mutate the gate once**: break the code deliberately and watch the gate go red, then restore it. For a whole module use
+   `code-review`'s `scripts/mutate.py` and read the survivors.
 5. **Record**: the gate writes its number to `results/<name>_gates.json`; tests assert it; numbers quoted
    anywhere go through the number tracer (`benz:paper-numbers`).
 
@@ -43,4 +46,6 @@ Finite-but-wrong (a CFL-violating run returns 2.4e62 with every sample finite); 
 spread through a median and zeroed by a guard); an out-of-grid index that is a valid flat index of the next
 row; `None` from `autograd.Function.backward` read as zero gradient; `autograd.functional.jvp/hvp` returning
 a silent zero on a non-differentiable backward; a deprecated config key read by nothing; pocketfft not
-bitwise across batch shapes; NNPACK speed cliff at batch >= 16 for float32 CPU conv.
+bitwise across batch shapes; NNPACK speed cliff at batch >= 16 for float32 CPU conv;
+`f32::min`/`max` and `np.fmin` drop a NaN, so a min/max kernel returns a finite wrong value; squares of int16 wrap;
+`np.asarray(x); x /= s` changes the caller's array only when the dtype already matches.

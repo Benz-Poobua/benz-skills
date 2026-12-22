@@ -33,6 +33,9 @@ a config key that nothing reads; non-finite values laundered to finite; toleranc
 relative; CFL/dispersion limits; boundary/sponge placement; a stale wheel or env (`assert_own_src()`:
 another repo's flat `src` on `sys.path`).
 
+Hangs, races, lost or doubled work: do not repeat the run and hope; model the few steps and let a checker search the orders
+(`benz:code-prove`).
+
 ## Phase 4 — instrument, one variable at a time
 
 Debugger/REPL first; otherwise targeted logs tagged `[DEBUG-xxxx]` so cleanup is one grep. For slowdowns:
@@ -41,7 +44,7 @@ baseline timing, then bisect — measure first, fix second (`benz:code-fast`).
 ## Phase 5 — regression test, then fix
 
 Turn the minimised repro into a test at the seam where the bug lives; watch it fail on the current code;
-fix; watch it pass; re-run the original loop. If no honest seam exists, record that as a finding.
+fix; watch it pass; re-run the original loop. Then attack the fix itself with NaN, empty, odd and second-call inputs (`benz:code-review`). If no honest seam exists, record that as a finding.
 
 ## Phase 6 — clean up and record
 

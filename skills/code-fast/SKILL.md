@@ -26,6 +26,10 @@ changes the answer is a bug with good timing.
    the warm-up discarded and the median of 3; report ratios at equal accuracy (equal misfit/error, never equal
    iterations); include the environment row (machine, cores, threads, library versions incl. MKL or not,
    background load); count transforms, not library calls.
+   Then answer seven questions from runs (after pstack `benchmark-checklist`, MIT): Why not twice as fast (name the limiter, or say you
+   do not know)? Was the baseline at its best, with equal threads? Does the ratio break a limit (bandwidth, share of the stage)? Are the
+   outputs equal, and all of them there? Does it repeat, interleaved, with the range printed? What share of the job is it? Did the
+   work happen at all? A bound that lies inside the run-to-run spread decides nothing: report *undecided*.
 6. **Measure memory in fresh processes** (one per configuration; `ru_maxrss` never falls); report shared vs
    private per worker; note the allocator (macOS keeps freed large blocks; Linux glibc returns them).
 7. **Keep a legacy switch** that reproduces old numbers bitwise when a default changes; record what moved.
@@ -40,4 +44,10 @@ changes the answer is a bug with good timing.
 - `torch.compile` warm-up (~100 s) can eat the gain; ATen's default thread count is not optimal (measure 1-12).
 - deepwave on macOS runs single-threaded unless rebuilt with OpenMP; compare engines at equal threads.
 - Symlinked inputs resolved to their targets made a throughput benchmark measure 4 records instead of 96.
+- Cache lines are 128 bytes on Apple silicon: counters of four threads 8 bytes apart ran 19x slower, 64 bytes apart still 2.2x.
+- Raw pointers against `&mut` slices: no difference with 3 arrays, 5.2x slower with 10 (the vectorizer gives up on the alias tests).
+- Entering a rayon pool for an empty loop costs ~8 us: nothing for a correlation, too much per time step of a small grid.
+- Equal rows are not equal work (triangular correlation 1.5x); claim rows, both ends of a block in ONE atomic word.
+- Overlapping read | compute | write gains at most sum/max of the stage times; one slot per stage is enough, returned in a `finally`.
+- The best baseline for a median is selection, not sorting: the network kernel won 2.5x, not the predicted 5x.
 - GPU claims need a GPU run: CPU wins from removing dispatch overhead may not survive CUDA.

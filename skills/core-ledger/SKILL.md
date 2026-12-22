@@ -42,6 +42,8 @@ Completion: a fresh session reading the three files would take the same next act
 
 - **Predictions before runs.** A study gets predictions and kill conditions in `docs/PLAN.md` before it
   runs; the ledger scores them afterwards, failures included.
+- **Unattended blocks keep a decision log**: one line per decision (time, decision, why, evidence, result) in the ledger entry or a
+  TSV beside the run, so Benz can check the choices without the transcript.
 - **Refuted results are kept**, with their cause, and never re-asserted.
 - **Facts, not intentions**: "converted ch. 15-22, 214 citations" not "worked on citations".
 - **Dates are absolute** (2026-11-09), never "today" or "last week".

@@ -38,6 +38,12 @@ reader to guess which one applies.
    not verified:   <claims that remain UNVERIFIED / RECORDED>
    ```
 
+## How far was it checked? (the ladder)
+
+Every change or conclusion is safe because of one or two facts. Name them, take each as high as is cheap, and say the rung:
+1 somebody said so; 2 pointed at the line; 3 walked the failing case; 4 **ran it** (a script on the real code that fails if the fact is
+false); 5 saw it in the real job. A plausible write-up is rung 1, whoever wrote it.
+
 ## Rules that recur
 
 - **Numbers come from artifacts, never from memory.** A count in a status table is re-measured with
@@ -50,5 +56,7 @@ reader to guess which one applies.
 - **"Novel", "first", "nobody has"** require a recorded prior-art sweep (terms, date, hits); an empty
   web search is weak evidence and is reported as such (`benz:paper-adopt`).
 - **Distinguish "the paper claims X" from "we verified X".**
+- **A measurement changed after its first result is disclosed**, with the first result; so is a prediction that holds in one run and fails in
+  another.
 - When evidence is missing and cannot be produced now, say so plainly and stop; do not fill the gap
   with a plausible sentence.

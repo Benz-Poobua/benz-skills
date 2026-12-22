@@ -11,7 +11,7 @@ Two parts plus a core, one plugin:
 | part | skills | for |
 |---|---|---|
 | **core** | `core-evidence`, `core-delegate`, `core-ledger`, `core-long-run` | every session: evidence, subagents and model tiers, CLAUDE/TASKS/LEDGER, offline runs |
-| **code** | `code-house-style`, `code-verify`, `code-fast`, `code-debug`, `code-review`, `code-notebooks`, `code-extract`, `code-hpc` | research software (das_ani is the style reference) |
+| **code** | `code-house-style`, `code-verify`, `code-prove`, `code-fast`, `code-debug`, `code-review`, `code-notebooks`, `code-extract`, `code-hpc` | research software (das_ani is the style reference) |
 | **paper** | `paper-read`, `paper-bib`, `paper-write`, `paper-numbers`, `paper-figures`, `paper-adopt` | papers, books, citations (FWI Book first, published work only) |
 | **agents** | `surveyor` (haiku), `reader` (sonnet), `builder` (sonnet), `verifier` (opus) | delegation with fixed model tiers |
 
